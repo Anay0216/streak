@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/utils/app_snackbar.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/pages/health_info_page.dart';
+import 'package:streak/features/habits/widgets/flag_group.dart';
 import 'package:streak/services/health_steps.dart';
 
 String healthMetricLabel(HealthMetric? metric) => switch (metric) {
@@ -177,49 +179,54 @@ class HealthMetricField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colors;
-    return InkWell(
-      borderRadius: BorderRadius.circular(16),
+    if (!FlagGroup.inside(context)) return FlagGroup(children: [this]);
+    final tone = color.shownIn(context);
+    final muted = context.tokens.muted;
+    final active = metric != null;
+    final row = InkWell(
       onTap: () => _pick(context),
-      child: Container(
+      child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: compact ? 12 : 14,
-          vertical: compact ? 10 : 12,
-        ),
-        decoration: BoxDecoration(
-          color: scheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(16),
-          border: metric != null
-              ? Border.all(color: color.withValues(alpha: 0.4))
-              : null,
+          horizontal: compact ? 14 : 16,
+          vertical: compact ? 12 : 14,
         ),
         child: Row(
           children: [
-            Icon(
-              healthMetricIcon(metric),
-              size: 18,
-              color: metric != null ? color : context.tokens.muted,
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: (active ? tone : muted).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                healthMetricIcon(metric),
+                size: 18,
+                color: active ? tone : muted,
+              ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Health Connect / openGym',
+                    'Health Connect & openGym',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: compact ? 14 : 15,
                       fontWeight: FontWeight.w600,
-                      color: scheme.onSurface,
+                      color: context.colors.onSurface,
                     ),
                   ),
+                  const SizedBox(height: 2),
                   Text(
-                    healthMetricLabel(metric),
+                    active
+                        ? '${healthMetricLabel(metric)} · auto-logs on-device'
+                        : 'Tap to link workouts, steps, calories, sleep or weight',
                     style: TextStyle(
                       fontSize: 12,
-                      color: metric != null ? color : context.tokens.muted,
-                      fontWeight:
-                          metric != null ? FontWeight.w600 : FontWeight.w400,
+                      color: active ? tone : muted,
+                      fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                     ),
                   ),
                 ],
@@ -228,11 +235,12 @@ class HealthMetricField extends StatelessWidget {
             Icon(
               LucideIcons.chevronRight,
               size: 16,
-              color: context.tokens.muted,
+              color: muted,
             ),
           ],
         ),
       ),
     );
+    return row;
   }
 }

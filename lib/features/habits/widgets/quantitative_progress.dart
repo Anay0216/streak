@@ -168,9 +168,12 @@ class QuantitativeProgress extends StatelessWidget {
                 child: _BookLine(habit: habit),
               ),
             ],
-            if (habit.readsSteps) ...[
+            if (habit.readsHealth) ...[
               const SizedBox(height: 10),
-              HealthStepsBadge(color: habit.color.shownIn(context)),
+              HealthStepsBadge(
+                color: habit.color.shownIn(context),
+                metric: habit.effectiveHealthMetric,
+              ),
             ],
             const SizedBox(height: 18),
             Row(
