@@ -6,14 +6,33 @@ import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/services/health_steps.dart';
 
-class HealthInfoPage extends StatelessWidget {
+class HealthInfoPage extends StatefulWidget {
   const HealthInfoPage({super.key});
+
+  @override
+  State<HealthInfoPage> createState() => _HealthInfoPageState();
+}
+
+class _HealthInfoPageState extends State<HealthInfoPage> {
+  bool _openGymInstalled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    HealthSteps.isOpenGymInstalled().then((installed) {
+      if (mounted) setState(() => _openGymInstalled = installed);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final points = [
       (LucideIcons.footprints, context.l10n.health_point_read),
+      (
+        LucideIcons.dumbbell,
+        'Syncs openGym workouts, exercise minutes, active calories, sleep, and body weight from Health Connect.',
+      ),
       (LucideIcons.smartphone, context.l10n.health_point_local),
       (LucideIcons.toggleLeft, context.l10n.health_point_off),
     ];
@@ -23,7 +42,7 @@ class HealthInfoPage extends StatelessWidget {
           icon: const Icon(LucideIcons.chevronLeft),
           onPressed: () => AppNavigator.pop(),
         ),
-        title: const Text('Health Connect'),
+        title: const Text('Health Connect & openGym'),
       ),
       body: ListView(
         padding: context.pagePadding(20, 12, 20, 24),
@@ -36,7 +55,7 @@ class HealthInfoPage extends StatelessWidget {
                 color: scheme.primary.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: Icon(LucideIcons.footprints, size: 32, color: scheme.primary),
+              child: Icon(LucideIcons.activity, size: 32, color: scheme.primary),
             ),
           ),
           const SizedBox(height: 18),
@@ -83,6 +102,14 @@ class HealthInfoPage extends StatelessWidget {
             icon: const Icon(LucideIcons.shieldCheck, size: 18),
             label: Text(context.l10n.health_manage),
           ),
+          if (_openGymInstalled) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: HealthSteps.openOpenGym,
+              icon: const Icon(LucideIcons.dumbbell, size: 18),
+              label: const Text('Open openGym'),
+            ),
+          ],
         ],
       ),
     );

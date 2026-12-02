@@ -26,23 +26,17 @@ Log a habit in a single tap, keep your momentum, and watch your streaks grow.
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white" />
   <img alt="Dart" src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white" />
   <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white" />
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=flat&logo=windows&logoColor=white" />
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black" />
   <img alt="License GPLv3" src="https://img.shields.io/badge/License-GPLv3-7C3AED?style=flat&logo=gnu&logoColor=white" />
   <img alt="No ads, no tracking" src="https://img.shields.io/badge/No%20ads%20%C2%B7%20No%20tracking-22C55E?style=flat&logo=shield&logoColor=white" />
-  <img alt="Downloads" src="https://img.shields.io/github/downloads/InlitX/streak/total?style=flat&logo=github&logoColor=white&label=Downloads&color=7C3AED" />
 </p>
-<a href="https://trendshift.io/repositories/79460?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-79460" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/79460" alt="InlitX%2Fstreak | Trendshift" width="250" height="55"/></a>
 
 <br/>
 
-<a href="https://f-droid.org/packages/com.streak.app/"><img alt="Get it on F-Droid" src="assets/badges/get-it-on-fdroid.png" height="60" /></a>
+<a href="https://github.com/Anay0216/streak/releases"><img alt="Get it on GitHub" src="assets/badges/get-it-on-github.png" height="60" /></a>
 &nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.streak.app?repo=main"><img alt="Get it on IzzyOnDroid" src="assets/badges/get-it-on-izzyondroid.png" height="60" /></a>
-&nbsp;
-<a href="https://www.openapk.net/streak/com.streak.app/"><img alt="Get it on OpenAPK" src="assets/badges/get-it-on-openapk.png" height="60" /></a>
-&nbsp;
-<a href="https://github.com/InlitX/streak/releases"><img alt="Get it on GitHub" src="assets/badges/get-it-on-github.png" height="60" /></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.streak.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FInlitX%2Fstreak%22%2C%22author%22%3A%22InlitX%22%2C%22name%22%3A%22Streak%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Streak%20is%20an%20open%20source%20habit%20tracker%20for%20Android.%20Build%20habits%20with%20one%20tap%2C%20watch%20your%20progress%20grow%2C%20and%20keep%20everything%20on%20your%20device.%20No%20accounts%2C%20no%20ads%2C%20no%20tracking.%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.streak.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAnay0216%2Fstreak%22%2C%22author%22%3A%22Anay0216%22%2C%22name%22%3A%22Streak%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Streak%20is%20an%20open%20source%20habit%20tracker.%20Build%20habits%20with%20one%20tap%2C%20watch%20your%20progress%20grow%2C%20and%20keep%20everything%20on%20your%20device.%20No%20accounts%2C%20no%20ads%2C%20no%20tracking.%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
 
 <br/>
 
@@ -190,6 +184,8 @@ Everything stays on your device. No account, no ads.
 - **Automatic backups**, daily or weekly, to a folder of your choosing
 - **App lock** with a PIN or your fingerprint, for phones without one
 - **Archive** habits without losing a day of their history
+- **Health Connect & openGym sync** on Android: auto-log steps, workouts,
+  **openGym** sessions/minutes, active calories, sleep, and body weight on-device
 - Seven languages, with more open on Weblate
 
 </td>
@@ -215,11 +211,6 @@ survive the move. Any other CSV works too, as long as it has a habit and a date.
 
 ## Download
 
-[**F-Droid**](https://f-droid.org/packages/com.streak.app/) is the easiest way:
-it installs Streak and keeps it updated for you. It's also on
-[**IzzyOnDroid**](https://apt.izzysoft.de/fdroid/index/apk/com.streak.app?repo=main)
-and [**OpenAPK**](https://www.openapk.net/streak/com.streak.app/).
-
 Streak runs on Android, Windows and Linux:
 
 | Platform | Status |
@@ -233,7 +224,7 @@ Streak runs on Android, Windows and Linux:
 <details>
 <summary><b>Linux</b></summary>
 
-Two files on the [**Releases**](https://github.com/InlitX/streak/releases) page,
+Two files on the [**Releases**](https://github.com/Anay0216/streak/releases) page,
 both for 64-bit x86:
 
 | File | For |
@@ -241,17 +232,13 @@ both for 64-bit x86:
 | `Streak-x86_64.AppImage` | Any distribution: make it executable and run it |
 | `Streak-linux-x64.tar.gz` | Unpack anywhere and run `Streak` |
 
-The Linux build has only just landed, so expect some rough edges. Reminders ring
-while Streak is open. If something does not work, open an issue and I will fix
-them as they come.
-
 </details>
 
 <details>
 <summary><b>Install the APK yourself</b></summary>
 
 Prefer the raw APK? It's on the
-[**Releases**](https://github.com/InlitX/streak/releases) page, one file per
+[**Releases**](https://github.com/Anay0216/streak/releases) page, one file per
 phone type so each download stays small:
 
 | APK | For |
@@ -263,16 +250,27 @@ phone type so each download stays small:
 Runs on **Android 9 (Pie) and newer**.
 
 If you install the APK yourself, [**Obtainium**](https://github.com/ImranR98/Obtainium)
-keeps it updated: add `https://github.com/InlitX/streak` and it will follow the
+keeps it updated: add `https://github.com/Anay0216/streak` and it will follow the
 Releases page, tell you when a new version is out and pick the right APK for
 your phone.
 
 > [!NOTE]
->Streak isn't on the Play Store. Since the APK doesn't come from a store,
->Android may ask you to allow installs from your browser or file manager the
->first time.
+> Android may ask you to allow installs from your browser or file manager the
+> first time since the APK is installed directly.
 
 </details>
+
+---
+
+## Build from source
+
+```bash
+git clone https://github.com/Anay0216/streak.git
+cd streak
+flutter pub get
+flutter gen-l10n
+flutter run
+```
 
 ---
 
@@ -289,11 +287,8 @@ your phone.
 
 ## Translations
 
-Translations are managed on [**Weblate**](https://hosted.weblate.org/engage/streak/):
-no coding needed, just short phrases you translate in your browser. New
-languages are welcome.
-
-[![Translation status per language](https://hosted.weblate.org/widget/streak/app-strings/multi-auto.svg)](https://hosted.weblate.org/engage/streak/)
+Streak supports multiple languages via ARB localization files in `lib/l10n/`.
+New languages and translation improvements are welcome via pull requests.
 
 How it works → [**TRANSLATING.md**](TRANSLATING.md)
 
@@ -301,23 +296,17 @@ How it works → [**TRANSLATING.md**](TRANSLATING.md)
 
 ## Contributing
 
-Bug reports, ideas and pull requests are all welcome, see
-[**CONTRIBUTING.md**](CONTRIBUTING.md). For anything larger than a fix, open an
-issue first so we can agree on the direction.
+Bug reports, ideas and pull requests are all welcome — see
+[**CONTRIBUTING.md**](CONTRIBUTING.md) or open an issue on
+[**GitHub Issues**](https://github.com/Anay0216/streak/issues). For anything
+larger than a fix, open an issue first so we can agree on the direction.
 
 ---
 
-## Contact
-
-For anything that doesn't fit in an issue, write to
-[**inlitx@proton.me**](mailto:inlitx@proton.me).
-
----
-
-## Inspiration
+## Credits & Inspiration
 
 <details>
-<summary><b>The apps that shaped Streak</b></summary>
+<summary><b>The apps and assets that shaped Streak</b></summary>
 
 These are the apps Streak learned from:
 
@@ -349,46 +338,23 @@ released under the MIT license.
 
 Streak is free, open source and free of ads, and it stays that way.
 
-If you want to give something back, a star, a translation or a clear bug report
-help as much as a coffee does.
-
-<a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="38" /></a>
-
-<sub><b>Crypto wallets</b></sub>
-
-<table align="center">
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/bitcoin.svg" width="22" alt="Bitcoin" /><br/><sub><b>Bitcoin</b></sub></td>
-    <td><code>bc1qm0r4pg8nknnjh3a7n2t63ckafhsz8jdd6qer29</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/ethereum.svg" width="22" alt="Ethereum" /><br/><sub><b>Ethereum</b></sub></td>
-    <td><code>0x34b7A5552132cBca150Ae29c1E632faA49430e1a</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/solana.svg" width="22" alt="Solana" /><br/><sub><b>Solana</b></sub></td>
-    <td><code>DC8dNEUNJhWdtBHBZAn4FTheVC3W4PtkGhbazvtk17Jo</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/monero.svg" width="22" alt="Monero" /><br/><sub><b>Monero</b></sub></td>
-    <td><code>44SECMEf3rfV228kpy3Gs48wLmLXnq231gAMG7ULYoCWBWLYLHdwYV7YFkhMk31DR5P7SRAyRPyhkYaehtgEoajASz7qubq</code></td>
-  </tr>
-</table>
+If you find it useful, consider starring the repository, contributing a
+translation, or opening a bug report on
+[**Anay0216/streak**](https://github.com/Anay0216/streak).
 
 <br/>
-<br/>
 
-<a href="https://www.star-history.com/?repos=InlitX%2Fstreak&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=Anay0216%2Fstreak&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=InlitX/streak&type=date&theme=dark&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=InlitX/streak&type=date&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=InlitX/streak&type=date&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Anay0216/streak&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Anay0216/streak&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Anay0216/streak&type=date&legend=top-left" />
  </picture>
 </a>
 
 <br/>
 <br/>
 
-Released under the <a href="LICENSE"><b>GNU GPLv3</b></a>, with the <a href="ADDITIONAL_TERMS.md">attribution term</a> of its section 7(b).
+Based on Streak by InlitX. Released under the <a href="LICENSE"><b>GNU GPLv3</b></a>, with the <a href="ADDITIONAL_TERMS.md">attribution term</a> of its section 7(b).
 
 </div>

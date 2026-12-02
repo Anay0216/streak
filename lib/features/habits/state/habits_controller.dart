@@ -184,6 +184,7 @@ class HabitsController extends ChangeNotifier {
     bool focusOnly = false,
     bool tracking = false,
     bool healthSteps = false,
+    HealthMetric? healthMetric,
     String todoLink = '',
     bool keepReminding = false,
     bool anyAmount = false,
@@ -236,6 +237,7 @@ class HabitsController extends ChangeNotifier {
       focusOnly: focusOnly,
       tracking: tracking,
       healthSteps: healthSteps,
+      healthMetric: healthMetric,
       todoLink: todoLink,
       keepReminding: keepReminding,
       anyAmount: anyAmount,
@@ -380,6 +382,14 @@ class HabitsController extends ChangeNotifier {
   Future<void> logSteps(String id, Map<DateTime, double> counts) async {
     final habit = _habits[id];
     if (habit == null || !habit.readsSteps) return;
+    final completions = CompletionOps.raiseCounts(habit, counts);
+    if (identical(completions, habit.completions)) return;
+    await _apply(habit, completions);
+  }
+
+  Future<void> logHealth(String id, Map<DateTime, double> counts) async {
+    final habit = _habits[id];
+    if (habit == null || !habit.readsHealth) return;
     final completions = CompletionOps.raiseCounts(habit, counts);
     if (identical(completions, habit.completions)) return;
     await _apply(habit, completions);

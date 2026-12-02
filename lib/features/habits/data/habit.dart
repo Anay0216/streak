@@ -11,6 +11,34 @@ import 'package:streak/features/habits/data/reminder.dart';
 import 'package:streak/features/habits/data/substep.dart';
 import 'package:streak/features/habits/data/vacation.dart';
 
+enum HealthMetric {
+  steps,
+  openGymWorkouts,
+  openGymMinutes,
+  workouts,
+  workoutMinutes,
+  activeCalories,
+  sleepMinutes,
+  weight;
+
+  static HealthMetric? fromName(String? name) {
+    if (name == null || name.isEmpty) return null;
+    for (final v in values) {
+      if (v.name == name) return v;
+    }
+    return null;
+  }
+
+  bool get isOpenGym =>
+      this == HealthMetric.openGymWorkouts ||
+      this == HealthMetric.openGymMinutes;
+
+  bool get isWorkout =>
+      isOpenGym ||
+      this == HealthMetric.workouts ||
+      this == HealthMetric.workoutMinutes;
+}
+
 enum HabitInterval { daily, weekly, monthly, weekdays, everyXDays }
 
 extension HabitIntervalLabel on HabitInterval {
@@ -83,6 +111,7 @@ class Habit {
     this.focusOnly = false,
     this.tracking = false,
     this.healthSteps = false,
+    this.healthMetric,
     this.todoLink = '',
     this.keepReminding = false,
     this.anyAmount = false,
@@ -317,8 +346,18 @@ class Habit {
   final bool tracking;
 
   final bool healthSteps;
+  final HealthMetric? healthMetric;
 
-  bool get readsSteps => healthSteps && kind == HabitKind.quantitative;
+  HealthMetric? get effectiveHealthMetric =>
+      healthMetric ?? (healthSteps ? HealthMetric.steps : null);
+
+  bool get readsSteps =>
+      effectiveHealthMetric == HealthMetric.steps &&
+      kind == HabitKind.quantitative;
+
+  bool get readsHealth =>
+      effectiveHealthMetric != null &&
+      (kind == HabitKind.quantitative || kind == HabitKind.positive);
 
   final String todoLink;
 
@@ -1173,6 +1212,8 @@ class Habit {
     bool? focusOnly,
     bool? tracking,
     bool? healthSteps,
+    HealthMetric? healthMetric,
+    bool clearHealthMetric = false,
     String? todoLink,
     bool? keepReminding,
     bool? anyAmount,
@@ -1236,6 +1277,8 @@ class Habit {
       focusOnly: focusOnly ?? this.focusOnly,
       tracking: tracking ?? this.tracking,
       healthSteps: healthSteps ?? this.healthSteps,
+      healthMetric:
+          clearHealthMetric ? null : (healthMetric ?? this.healthMetric),
       todoLink: todoLink ?? this.todoLink,
       keepReminding: keepReminding ?? this.keepReminding,
       anyAmount: anyAmount ?? this.anyAmount,
@@ -1315,6 +1358,7 @@ class Habit {
         'focusOnly': focusOnly,
         'tracking': tracking,
         if (healthSteps) 'healthSteps': true,
+        if (healthMetric != null) 'healthMetric': healthMetric!.name,
         if (todoLink.isNotEmpty) 'todoLink': todoLink,
         if (keepReminding) 'keepReminding': true,
         'anyAmount': anyAmount,
@@ -1406,6 +1450,7 @@ class Habit {
         focusOnly: (map['focusOnly'] ?? false) as bool,
         tracking: (map['tracking'] ?? false) as bool,
         healthSteps: map['healthSteps'] == true,
+        healthMetric: HealthMetric.fromName(map['healthMetric'] as String?),
         todoLink: (map['todoLink'] ?? '') as String,
         keepReminding: map['keepReminding'] == true,
         anyAmount: (map['anyAmount'] ?? false) as bool,

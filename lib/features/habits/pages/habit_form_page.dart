@@ -31,6 +31,7 @@ import 'package:streak/features/habits/widgets/flag_group.dart';
 import 'package:streak/features/habits/widgets/habit_form_kind.dart';
 import 'package:streak/features/habits/widgets/habit_form_schedule.dart';
 import 'package:streak/features/habits/widgets/habit_time_fields.dart';
+import 'package:streak/features/habits/widgets/health_steps_widgets.dart';
 import 'package:streak/features/habits/widgets/quant_preset_grid.dart';
 import 'package:streak/core/express/express_button.dart';
 import 'package:streak/core/express/express_motion.dart';
@@ -111,6 +112,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   bool _anyAmount = false;
   bool _atMost = false;
   bool _healthSteps = false;
+  HealthMetric? _healthMetric;
   String _todoLink = '';
   bool _keepReminding = false;
   bool _trackSpent = false;
@@ -240,6 +242,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       _anyAmount = habit.anyAmount;
       _atMost = habit.atMost;
       _healthSteps = habit.readsSteps;
+      _healthMetric = habit.effectiveHealthMetric;
       _todoLink = habit.todoLink;
       _keepReminding = habit.keepReminding;
       _trackSpent = habit.trackSpent;
@@ -364,6 +367,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       }
       _quantKind = preset;
       _healthSteps = false;
+      if (_healthMetric == HealthMetric.steps) _healthMetric = null;
       switch (preset) {
         case QuantKind.water:
           _unitLabel.text = context.l10n.quant_unit_ml;
@@ -397,9 +401,59 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     setState(() {
       _quantKind = QuantKind.generic;
       _healthSteps = true;
+      _healthMetric = HealthMetric.steps;
       _unitLabel.text = context.l10n.health_unit_steps;
       _quantTarget = 10000;
       _quantIncrement = 1000;
+    });
+  }
+
+  void _setHealthMetric(HealthMetric? metric) {
+    setState(() {
+      _healthMetric = metric;
+      _healthSteps = metric == HealthMetric.steps;
+      if (metric == null || _kind != HabitKind.quantitative) return;
+      _quantKind = switch (metric) {
+        HealthMetric.openGymMinutes ||
+        HealthMetric.workoutMinutes ||
+        HealthMetric.sleepMinutes =>
+          QuantKind.time,
+        _ => QuantKind.generic,
+      };
+      switch (metric) {
+        case HealthMetric.steps:
+          _unitLabel.text = context.l10n.health_unit_steps;
+          _quantTarget = 10000;
+          _quantIncrement = 1000;
+          break;
+        case HealthMetric.openGymWorkouts:
+        case HealthMetric.workouts:
+          _unitLabel.text = 'workouts';
+          _quantTarget = 1;
+          _quantIncrement = 1;
+          break;
+        case HealthMetric.openGymMinutes:
+        case HealthMetric.workoutMinutes:
+          _unitLabel.text = context.l10n.unit_min_short;
+          _quantTarget = 45;
+          _quantIncrement = 5;
+          break;
+        case HealthMetric.activeCalories:
+          _unitLabel.text = 'kcal';
+          _quantTarget = 400;
+          _quantIncrement = 50;
+          break;
+        case HealthMetric.sleepMinutes:
+          _unitLabel.text = context.l10n.unit_min_short;
+          _quantTarget = 480;
+          _quantIncrement = 30;
+          break;
+        case HealthMetric.weight:
+          _unitLabel.text = 'kg';
+          _noGoal = true;
+          _quantIncrement = 1;
+          break;
+      }
     });
   }
 
@@ -423,8 +477,10 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     final focusOnly = (_kind == HabitKind.positive ||
             quantitative && _quantKind == QuantKind.time) &&
         _focusOnly;
+    final healthMetric =
+        negative || _tracking || _scale ? null : _healthMetric;
     final healthSteps =
-        quantitative && _quantKind == QuantKind.generic && _healthSteps;
+        quantitative && healthMetric == HealthMetric.steps;
     final substeps = _kind == HabitKind.positive && !focusOnly
         ? _substeps.where((s) => s.title.trim().isNotEmpty).toList()
         : <Substep>[];
@@ -465,6 +521,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           focusOnly: focusOnly,
           tracking: _tracking || _scale,
           healthSteps: healthSteps,
+          healthMetric: healthMetric,
+          clearHealthMetric: healthMetric == null,
           todoLink: _linksTodos ? _todoLink : '',
           keepReminding: _keepsReminding && _keepReminding,
           anyAmount: quantitative && _anyAmount && !_atMost,
@@ -526,6 +584,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         focusOnly: focusOnly,
         tracking: _tracking || _scale,
         healthSteps: healthSteps,
+        healthMetric: healthMetric,
         todoLink: _linksTodos ? _todoLink : '',
         keepReminding: _keepsReminding && _keepReminding,
         anyAmount: quantitative && _anyAmount && !_atMost,
@@ -543,7 +602,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         createdAt: negative ? _avoidSince : null,
       );
     }
-    if (healthSteps) unawaited(HealthSteps.sync(controller));
+    if (healthMetric != null) unawaited(HealthSteps.sync(controller));
     AppNavigator.pop();
   }
 
@@ -835,6 +894,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           onChanged: (v) => setState(() => _focusOnly = v),
         ),
         if (_showsTodoLink) _todoLinkField(),
+        if (!_tracking) _healthMetricField(),
         ]),
       ],
       if (_kind == HabitKind.positive) ...[
@@ -1192,6 +1252,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           onChanged: (v) => setState(() => _focusOnly = v),
         ),
         if (_showsTodoLink) _todoLinkField(compact: true),
+        if (!_tracking) _healthMetricField(compact: true),
         ]),
       ],
       if (_kind == HabitKind.positive) ...[
@@ -1455,6 +1516,13 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         onChanged: (value) => setState(() => _todoLink = value),
       );
 
+  Widget _healthMetricField({bool compact = false}) => HealthMetricField(
+        metric: _healthMetric,
+        color: _color,
+        compact: compact,
+        onChanged: _setHealthMetric,
+      );
+
   Widget _totalGoalField({bool compact = false}) => TotalGoalField(
         goal: _totalGoal,
         compact: compact,
@@ -1634,6 +1702,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
                 onChanged: (v) => setState(() => _focusOnly = v),
               ),
               if (_showsTodoLink) _todoLinkField(),
+              if (!_tracking) _healthMetricField(),
               ]),
             ],
             if (_kind == HabitKind.positive) ...[
