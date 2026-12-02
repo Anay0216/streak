@@ -194,13 +194,7 @@ object HealthBridge {
             return result.success(null)
         }
         when (metric) {
-            "steps" -> readAggregateDouble(activity, manager, ranges, result) { filter ->
-                AggregateRecordsRequest.Builder<Long>(filter)
-                    .addAggregationType(StepsRecord.STEPS_COUNT_TOTAL)
-                    .build() to { resp: AggregateRecordsResponse<*> ->
-                    (resp.get(StepsRecord.STEPS_COUNT_TOTAL) ?: 0L).toDouble()
-                }
-            }
+            "steps" -> readStepsAsDouble(activity, manager, ranges, result)
             "activeCalories" -> readCalories(activity, manager, ranges, result)
             "workouts", "workoutMinutes", "openGymWorkouts", "openGymMinutes" ->
                 readExercises(activity, manager, metric, ranges, result)
@@ -211,12 +205,11 @@ object HealthBridge {
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private fun <T : Any> readAggregateDouble(
+    private fun readStepsAsDouble(
         activity: Activity,
         manager: HealthConnectManager,
         ranges: List<List<Number>>,
         result: MethodChannel.Result,
-        build: (TimeInstantRangeFilter) -> Pair<AggregateRecordsRequest<T>, (AggregateRecordsResponse<*>) -> Double>,
     ) {
         val values = DoubleArray(ranges.size)
         val left = AtomicInteger(ranges.size)
@@ -229,14 +222,16 @@ object HealthBridge {
                 .setStartTime(Instant.ofEpochMilli(range[0].toLong()))
                 .setEndTime(Instant.ofEpochMilli(range[1].toLong()))
                 .build()
-            val (request, extract) = build(filter)
+            val request = AggregateRecordsRequest.Builder<Long>(filter)
+                .addAggregationType(StepsRecord.STEPS_COUNT_TOTAL)
+                .build()
             try {
                 manager.aggregate(
                     request,
                     activity.mainExecutor,
-                    object : OutcomeReceiver<AggregateRecordsResponse<T>, HealthConnectException> {
-                        override fun onResult(response: AggregateRecordsResponse<T>) {
-                            values[i] = extract(response)
+                    object : OutcomeReceiver<AggregateRecordsResponse<Long>, HealthConnectException> {
+                        override fun onResult(response: AggregateRecordsResponse<Long>) {
+                            values[i] = (response.get(StepsRecord.STEPS_COUNT_TOTAL) ?: 0L).toDouble()
                             finish()
                         }
 
@@ -280,7 +275,8 @@ object HealthBridge {
                     activity.mainExecutor,
                     object : OutcomeReceiver<AggregateRecordsResponse<Energy>, HealthConnectException> {
                         override fun onResult(response: AggregateRecordsResponse<Energy>) {
-                            values[i] = response.get(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)?.inKilocalories ?: 0.0
+                            val cal = response.get(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)?.inCalories ?: 0.0
+                            values[i] = cal / 1000.0
                             finish()
                         }
 
@@ -434,7 +430,7 @@ object HealthBridge {
                     object : OutcomeReceiver<ReadRecordsResponse<WeightRecord>, HealthConnectException> {
                         override fun onResult(response: ReadRecordsResponse<WeightRecord>) {
                             val latest = response.records.maxByOrNull { it.time }
-                            values[i] = latest?.weight?.inKilograms ?: 0.0
+                            values[i] = (latest?.weight?.inGrams ?: 0.0) / 1000.0
                             finish()
                         }
 

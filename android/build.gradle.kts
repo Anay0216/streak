@@ -36,9 +36,12 @@ subprojects {
 subprojects {
     val alignJvm: Project.() -> Unit = {
         extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)
-            ?.compileOptions {
-                sourceCompatibility = JavaVersion.VERSION_11
-                targetCompatibility = JavaVersion.VERSION_11
+            ?.apply {
+                compileSdk = 37
+                compileOptions {
+                    sourceCompatibility = JavaVersion.VERSION_11
+                    targetCompatibility = JavaVersion.VERSION_11
+                }
             }
         tasks.withType<JavaCompile>().configureEach {
             sourceCompatibility = "11"; targetCompatibility = "11"
